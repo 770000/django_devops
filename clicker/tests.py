@@ -75,3 +75,5 @@ class ClickerTests(TestCase):
 
         self.assertEqual(ClickScore.objects.get(user=u1).score, 1)
         self.assertEqual(ClickScore.objects.get(user=u2).score, 0)
+
+
