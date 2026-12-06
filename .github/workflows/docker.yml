@@ -19,7 +19,7 @@ jobs:
         run: |
           docker run -d -p 8000:8000 --name test_app ${{ secrets.DOCKERHUB_USERNAME }}/django_devops:latest
           sleep 5
-          curl -f -I http://127.0.0.1
+          curl -f -I http://localhost:8000/
           docker stop test_app
 
       - name: Login to Docker Hub
