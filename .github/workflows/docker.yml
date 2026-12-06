@@ -30,3 +30,4 @@ jobs:
 
       - name: Push image to Docker Hub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/django_devops:latest
+
