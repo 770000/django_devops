@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Кликер{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <header>
+    <div><strong>Кликер</strong></div>
+    <nav>
+      <a href="{% url 'home' %}">Главная</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'clicker' %}">Играть</a>
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" style="background:none;border:none;color:#fff;cursor:pointer;text-decoration:underline;padding:0;margin-left:12px;font:inherit;">
+            Выйти ({{ user.username }})
+          </button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Вход</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

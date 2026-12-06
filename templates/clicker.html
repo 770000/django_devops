@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Кликер — игра{% endblock %}
+
+{% block content %}
+  <h1>Кликер</h1>
+  <p>Привет, {{ user.username }}! Жми кнопку — счёт сохранится.</p>
+
+  <div class="score">{{ score }}</div>
+
+  <form method="post">
+    {% csrf_token %}
+    <button class="click-btn" type="submit">КЛИК!</button>
+  </form>
+{% endblock %}
