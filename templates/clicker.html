@@ -13,3 +13,13 @@
     <button class="click-btn" type="submit">КЛИК!</button>
   </form>
 {% endblock %}
+
+<hr>
+<h3>Таблица лидеров (Топ-10)</h3>
+<ol>
+    {% for item in leaders %}
+        <li>{{ item.user.username }} — {{ item.score }}</li>
+    {% empty %}
+        <li>Пока нет результатов</li>
+    {% endfor %}
+</ol>

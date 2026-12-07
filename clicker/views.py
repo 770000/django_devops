@@ -36,4 +36,9 @@ def clicker(request):
         score.save(update_fields=["score", "updated_at"])
         return redirect("clicker")
 
-    return render(request, "clicker.html", {"score": score.score})
+    leaders = ClickScore.objects.select_related("user").order_by("-score")[:10]
+
+    return render(request, "clicker.html", {
+        "score": score.score,
+        "leaders": leaders,
+    })
